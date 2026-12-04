@@ -167,6 +167,8 @@ footer{font-size:14px;color:var(--mute)}
 .exq .tp{font-size:13px;font-weight:600;color:var(--gas);margin:0 0 4px}
 .exq .q{font-size:17px;margin:0 0 10px}
 .exq .fb{min-height:0;margin:10px 0 0}
+.qimg svg{display:block;width:220px;max-width:100%;height:auto;margin:0 0 12px}.qimg .lbl,.oimg .lbl{font-size:44px}.qimg .bd,.oimg .bd{stroke-width:5}.qimg .loc{font-size:21px;fill:var(--heat)}
+.oimg{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.oimg .opt{display:flex;justify-content:center;padding:8px}.oimg .opt svg{width:120px;height:auto}
 .btn:disabled{opacity:.4;cursor:default}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.rxline svg{width:80px!important;height:80px!important}.omp{grid-template-columns:minmax(0,1fr)}.omp div{display:grid;grid-template-columns:90px 1fr;align-items:center;text-align:left;gap:10px}.rxline{font-size:17px}.rxline svg{width:70px;height:70px}}
@@ -353,7 +355,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band alt" id="ejercicios"><div class="wrap">
 <h2>Ejercicios por tema</h2>
-<p class="lead2">Elige un tema y contesta. Cada respuesta se explica al momento.</p>
+<p class="lead2">Elige un tema y contesta. Cada respuesta se explica al momento. Los problemas de benceno van en tres niveles: nombres, prioridades entre grupos y reacciones con síntesis en varios pasos.</p>
 <div class="chips" id="exf" role="group" aria-label="Tema"></div>
 <p class="score" id="exs" aria-live="polite"></p>
 <div class="exl" id="exl"></div>
@@ -736,7 +738,7 @@ $('#esc').innerHTML=[
  {n:'Saponificación',g:'Éster de cadena larga + NaOH o KOH → sal orgánica (jabón) + alcohol',eq:'R1-COO-R2 + NaOH → R1-COONa + R2-OH',c:'Base fuerte: NaOH o KOH',t:'“Formar jabones”: los jabones son sales orgánicas.'}].map(cardHTML).join('');
 
 /* ---------- ejercicios ---------- */
-const TOP=[['todos','Todos'],['gases','Gases'],['benceno','Benceno y nomenclatura'],['rbenceno','Reacciones del benceno'],['alcanos','Alcanos'],['alquenos','Alquenos y alquinos'],['oxig','Oxigenados'],['esteres','Ésteres']];
+const TOP=[['todos','Todos'],['gases','Gases'],['benceno','Benceno (repaso)'],['bz1','Benceno · nivel 1: nombres'],['bz2','Benceno · nivel 2: prioridades'],['bz3','Benceno · nivel 3: reacciones y síntesis'],['rbenceno','Reacciones del benceno'],['alcanos','Alcanos'],['alquenos','Alquenos y alquinos'],['oxig','Oxigenados'],['esteres','Ésteres']];
 const EXS=[
  ['gases','Una olla exprés cerrada se calienta en la estufa. ¿Qué ley explica que suba su presión?',['Boyle','Charles','Gay-Lussac','Ninguna'],2,'El volumen de la olla no cambia (isocórico), así que P y T suben juntas.'],
  ['gases','En la ley de Boyle, ¿qué variable se mantiene constante?',['Presión','Temperatura','Volumen','Ninguna'],1,'Boyle es un sistema isotérmico: temperatura constante.'],
@@ -794,7 +796,50 @@ const EXS=[
  ['esteres','¿Qué se necesita para saponificar un éster?',['Una base fuerte (NaOH o KOH)','Luz UV','H2SO4 concentrado','LiAlH4'],0,'Saponificar = formar jabones con una base fuerte.'],
  ['esteres','Los productos de la saponificación son…',['Ácido + alcohol','Sal orgánica (jabón) + alcohol','Éster + agua','Alcano + CO2'],1,'R1-COO-R2 + NaOH → R1-COONa + R2-OH.'],
  ['esteres','En la esterificación, además del éster se forma…',['H2','H2O','CO2','NaCl'],1,'Se libera una molécula de agua.']];
-let exT='benceno';const ANS={};
+const B=(...a)=>a.map(([p,s])=>({p,s}));const ALL={0:1,1:2,2:3,3:4,4:5,5:6};
+EXS.push(
+ ['bz1','¿Cómo se llama este compuesto?',['Bromobenceno','Benzaldehído','Bromotolueno','Fenol'],0,'Un solo sustituyente: nombre del sustituyente + benceno.',{img:B([0,'Br'])}],
+ ['bz1','¿Cómo se llama este compuesto?',['o-xileno','m-xileno','p-xileno','Tolueno'],2,'Dos metilos opuestos (1,4 = para): 1,4-dimetilbenceno o p-xileno.',{img:B([0,'CH3'],[3,'CH3'])}],
+ ['bz1','¿Cuál es su nombre IUPAC?',['1,2-diclorobenceno','1,3-diclorobenceno','1,4-diclorobenceno','1,6-diclorobenceno'],0,'Carbonos vecinos: 1,2 (orto). No se usa 1,6 porque 1,2 da números más bajos.',{img:B([0,'Cl'],[1,'Cl'])}],
+ ['bz1','¿Cómo se llama este compuesto?',['Fenol','Anilina','Nitrobenceno','Tolueno'],1,'C6H5-NH2: aminobenceno, anilina o fenilamina.',{img:B([0,'NH2'])}],
+ ['bz1','¿Cuál es su nombre común?',['Hidroquinona','Catecol','Resorcinol','Fenol'],2,'Dos –OH en 1,3 (meta): 1,3-dihidroxibenceno = resorcinol.',{img:B([0,'OH'],[2,'OH'])}],
+ ['bz1','¿Cómo se llama este compuesto?',['o-dinitrobenceno','m-dinitrobenceno','p-dinitrobenceno','Nitrobenceno'],1,'Hay un carbono sin sustituir entre ellos: meta (1,3-dinitrobenceno).',{img:B([0,'NO2'],[2,'NO2'])}],
+ ['bz1','¿Cómo se llama este compuesto?',['Metilbenceno','Etilbenceno','Estireno','Cumeno'],1,'–CH2-CH3 es etil: etilbenceno.',{img:B([0,'C2H5'])}],
+ ['bz1','¿Cómo se llama este compuesto?',['Benzaldehído','Ácido benzoico','Fenol','Benzoato de sodio'],1,'–COOH en el anillo: ácido benzoico.',{img:B([0,'COOH'])}],
+ ['bz1','¿Cómo se llama este compuesto?',['Benzaldehído','Ácido benzoico','Tolueno','Anilina'],0,'–CHO en el anillo: benzaldehído.',{img:B([0,'CHO'])}],
+ ['bz1','¿Cuál de estas estructuras es el o-bromonitrobenceno?',[B([0,'Br'],[3,'NO2']),B([0,'Br'],[1,'NO2']),B([0,'Br'],[2,'NO2']),B([0,'NO2'],[1,'NO2'])],1,'Orto = carbonos vecinos (1,2).',{oi:1}],
+ ['bz1','¿Cuál es el p-diclorobenceno?',[B([0,'Cl'],[2,'Cl']),B([0,'Cl'],[1,'Cl']),B([0,'Cl'],[3,'Cl']),B([0,'Cl'])],2,'Para = opuestos (1,4).',{oi:1}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['3-clorofenol','4-clorofenol','1-cloro-4-hidroxibenceno','2-clorofenol'],1,'El –OH tiene prioridad: el nombre base es fenol, el C del –OH es el 1 y el Cl queda en 4 (p-clorofenol).',{img:B([0,'OH'],[3,'Cl'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['2-nitrotolueno','3-nitrotolueno','6-nitrotolueno','4-nitrotolueno'],0,'Base tolueno: el CH3 es el C1 y el NO2 va en 2 (orto). No 6, porque se usa el número más bajo.',{img:B([0,'CH3'],[1,'NO2'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['Ácido 4-aminobenzoico','4-carboxianilina','Ácido 3-aminobenzoico','4-aminobenzaldehído'],0,'El –COOH es el grupo más importante: ácido benzoico con un amino en 4 (para).',{img:B([0,'COOH'],[3,'NH2'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['1-cloro-3-bromobenceno','1-bromo-3-clorobenceno','1-bromo-5-clorobenceno','1-bromo-2-clorobenceno'],1,'Ninguno da nombre base, así que van en orden alfabético: bromo (b) antes que cloro (c), y el bromo toma el 1.',{img:B([0,'Br'],[2,'Cl'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['1-yodo-4-clorobenceno','1-cloro-4-yodobenceno','1-cloro-3-yodobenceno','o-cloroyodobenceno'],1,'Alfabético: cloro antes que yodo. Están en para (1,4).',{img:B([0,'Cl'],[3,'I'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['1-nitro-3-bromobenceno','1-bromo-3-nitrobenceno','1-bromo-5-nitrobenceno','1-bromo-2-nitrobenceno'],1,'–NO2 y –Br no dan nombre base: alfabético (bromo antes que nitro), en meta (1,3).',{img:B([0,'NO2'],[2,'Br'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['Ácido 2-hidroxibenzoico','2-carboxifenol','Ácido 6-hidroxibenzoico','Ácido 3-hidroxibenzoico'],0,'Manda el –COOH: ácido benzoico con –OH en 2. Es el ácido salicílico (de donde se hace la aspirina).',{img:B([0,'COOH'],[1,'OH'])}],
+ ['bz2','¿Cuál es su nombre IUPAC?',['2-nitrobenzaldehído','3-nitrobenzaldehído','4-nitrobenzaldehído','3-formilnitrobenceno'],1,'Manda el –CHO (benzaldehído) y el –NO2 queda en 3 (meta).',{img:B([0,'CHO'],[2,'NO2'])}],
+ ['bz2','¿Cuál es el ácido 3-nitrobenzoico?',[B([0,'COOH'],[1,'NO2']),B([0,'COOH'],[2,'NO2']),B([0,'COOH'],[3,'NO2']),B([0,'CHO'],[2,'NO2'])],1,'–COOH en 1 y –NO2 en 3 (meta).',{oi:1}],
+ ['bz2','Si un anillo tiene –OH y –NH2, ¿cuál da el nombre base?',['El –NH2 (anilina)','El –OH (fenol)','Ninguno: van en orden alfabético','El que esté más arriba en el dibujo'],1,'Orden de importancia: –COOH > –SO3H > –CHO > –OH > –NH2. Ej.: 4-aminofenol.'],
+ ['bz2','¿Cuántos isómeros de posición tiene el diclorobenceno (C6H4Cl2)?',['2','3','4','6'],1,'Tres: orto (1,2), meta (1,3) y para (1,4).'],
+ ['bz2','El 1,3-dimetilbenceno también se llama…',['o-xileno','m-xileno','p-xileno','Mesitileno'],1,'1,3 = meta: m-xileno.'],
+ ['bz2','¿Cuál es la fórmula molecular del tolueno?',['C6H6','C7H8','C7H6','C6H5'],1,'C6H5-CH3: 7 carbonos y 5 + 3 = 8 hidrógenos.'],
+ ['bz2','¿Cuál es la fórmula molecular del ácido benzoico?',['C7H6O2','C6H6O2','C7H8O','C6H5O2'],0,'C6H5-COOH: 7 C, 6 H y 2 O.'],
+ ['bz3','Benceno → (1) HNO3/H2SO4 → (2) Br2/FeBr3. ¿Producto principal?',['o-bromonitrobenceno','m-bromonitrobenceno','p-bromonitrobenceno','Bromobenceno'],1,'Primero entra el –NO2, que es de 2º orden: manda al Br a meta.'],
+ ['bz3','Benceno → (1) Br2/FeBr3 → (2) HNO3/H2SO4. ¿Productos?',['m-bromonitrobenceno','o- y p-bromonitrobenceno','Solo nitrobenceno','1,3,5-tribromobenceno'],1,'Primero entra el Br, que es de 1er orden: el NO2 va a orto y para.'],
+ ['bz3','Quieres m-bromonitrobenceno partiendo de benceno. ¿En qué orden?',['Primero bromar y luego nitrar','Primero nitrar y luego bromar','Las dos al mismo tiempo','Da igual el orden'],1,'El grupo que ya está decide la posición. Para meta, el primero debe ser el –NO2.'],
+ ['bz3','Quieres p-nitrotolueno partiendo de benceno. ¿Qué haces?',['Nitrar y luego alquilar con CH3Cl/AlCl3','Alquilar con CH3Cl/AlCl3 y luego nitrar','Sulfonar y luego nitrar','Bromar y luego nitrar'],1,'El –CH3 orienta a orto y para; luego se separa el isómero para. Además, el nitrobenceno casi no hace Friedel-Crafts.'],
+ ['bz3','Tolueno + HNO3/H2SO4 da…',['m-nitrotolueno','o- y p-nitrotolueno','Nitrobenceno + metano','Ácido benzoico'],1,'–CH3 es de 1er orden: orto y para.'],
+ ['bz3','Ácido benzoico + HNO3/H2SO4 da…',['Ácido 2-nitrobenzoico','Ácido 3-nitrobenzoico','Ácido 4-nitrobenzoico','Nitrobenceno'],1,'–COOH es de 2º orden: el –NO2 entra en meta (3).'],
+ ['bz3','Benzaldehído + Cl2 (FeCl3) da principalmente…',['2-clorobenzaldehído','3-clorobenzaldehído','4-clorobenzaldehído','Clorobenceno'],1,'–CHO es de 2º orden: meta.'],
+ ['bz3','Fenol + Br2 (FeBr3) da principalmente…',['m-bromofenol','o- y p-bromofenol','Bromobenceno + agua','1,3-dibromobenceno'],1,'–OH es de 1er orden: orto y para.'],
+ ['bz3','En el tolueno numerado, ¿en qué carbonos entraría un nuevo sustituyente?',['2, 4 y 6','3 y 5','Solo 4','Solo 3'],0,'Orto (2 y 6) y para (4), porque el –CH3 es de 1er orden.',{img:B([0,'CH3']),loc:ALL}],
+ ['bz3','En el nitrobenceno numerado, ¿dónde entraría un nuevo sustituyente?',['2 y 6','3 y 5','Solo 4','2, 4 y 6'],1,'Meta (3 y 5), porque el –NO2 es de 2º orden.',{img:B([0,'NO2']),loc:ALL}],
+ ['bz3','Tolueno + Cl2 (AlCl3). ¿Cuál de estos NO es producto principal?',[B([0,'CH3'],[1,'Cl']),B([0,'CH3'],[3,'Cl']),B([0,'CH3'],[2,'Cl'])],2,'El meta-clorotolueno casi no se forma: el –CH3 orienta a orto y para.',{oi:1}],
+ ['bz3','Benceno + CH3-CH2-Cl (AlCl3). ¿Electrófilo y producto?',['CH3-CH2⁺ y etilbenceno','Cl⁺ y clorobenceno','CH3⁺ y tolueno','CH2=CH2 y estireno'],0,'Alquilación de Friedel-Crafts: el AlCl3 genera el carbocatión etilo, que se une al anillo.'],
+ ['bz3','En la nitración, ¿qué papel tiene el H2SO4?',['Es el producto','Genera el ion nitronio NO2⁺ (catalizador)','Aporta el grupo sulfónico','Neutraliza al HNO3'],1,'HNO3 + H2SO4 forman NO2⁺, el electrófilo que ataca al anillo.'],
+ ['bz3','¿Por qué el benceno hace sustitución y no adición con Br2?',['Porque no tiene enlaces π','Porque la resonancia lo estabiliza y la sustitución conserva el anillo aromático','Porque el Br2 no es electrófilo','Porque es un alcano'],1,'Una adición rompería la aromaticidad; sustituir un H la conserva.'],
+ ['bz3','Nitrobenceno + CH3Cl (AlCl3), Friedel-Crafts…',['Da m-nitrotolueno','Casi no reacciona: el –NO2 desactiva mucho el anillo','Da p-nitrotolueno','Da o-nitrotolueno'],1,'Los anillos con grupos fuertes de 2º orden como –NO2 no hacen Friedel-Crafts. Por eso el orden de los pasos importa.']
+);
+let exT='bz1';const ANS={};
 function drawEx(){
  const cnt=k=>k==='todos'?EXS.length:EXS.filter(e=>e[0]===k).length;
  chipRow($('#exf'),TOP.map(([k,l])=>[k,`${l} (${cnt(k)})`]),exT);
@@ -802,7 +847,7 @@ function drawEx(){
  const done=idx.filter(i=>ANS[i]!=null),ok=done.filter(i=>ANS[i]===EXS[i][3]).length;
  $('#exs').textContent=`${ok} correctas de ${done.length} contestadas · ${idx.length} ejercicios`;
  const tl=Object.fromEntries(TOP);
- $('#exl').innerHTML=idx.map((i,n)=>{const [t,q,o,a,w]=EXS[i],r=ANS[i];return `<div class="exq"><p class="tp">${tl[t]}</p><p class="q">${n+1}. ${fx(q)}</p><div class="opts">${o.map((x,j)=>`<button class="opt${r!=null&&j===a?' right':''}${r===j&&j!==a?' wrong':''}" data-i="${i}" data-j="${j}"${r!=null?' disabled':''}>${fx(x)}</button>`).join('')}</div>${r!=null?`<p class="fb"><b>${r===a?'Correcto.':'No exactamente.'}</b> ${fx(w)}</p>`:''}</div>`}).join('')}
+ $('#exl').innerHTML=idx.map((i,n)=>{const [t,q,o,a,w,X={}]=EXS[i],r=ANS[i];return `<div class="exq"><p class="tp">${tl[t]}</p><p class="q">${n+1}. ${fx(q)}</p>${X.img?`<div class="qimg"><svg viewBox="-15 -12 330 324" role="img" aria-label="Estructura">${ringSVG(X.img,{loc:X.loc||null})}</svg></div>`:''}<div class="opts${X.oi?' oimg':''}">${o.map((x,j)=>`<button class="opt${r!=null&&j===a?' right':''}${r===j&&j!==a?' wrong':''}" data-i="${i}" data-j="${j}"${r!=null?' disabled':''}${X.oi?` aria-label="Opción ${'ABCD'[j]}"`:''}>${X.oi?miniRing(x,'-30 -30 360 360'):fx(x)}</button>`).join('')}</div>${r!=null?`<p class="fb"><b>${r===a?'Correcto.':'No exactamente.'}</b> ${fx(w)}</p>`:''}</div>`}).join('')}
 onChip($('#exf'),k=>{exT=k;drawEx()});
 $('#exl').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;ANS[+b.dataset.i]=+b.dataset.j;const y=window.scrollY;drawEx();window.scrollTo(0,y)});
 $('#exr').addEventListener('click',()=>{EXS.forEach((e,i)=>{if(exT==='todos'||e[0]===exT)delete ANS[i]});drawEx()});
