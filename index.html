@@ -132,7 +132,8 @@ footer{font-size:14px;color:var(--mute)}
 .rxline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:19px;font-weight:600}
 .rxline>span{white-space:nowrap}.nw{white-space:nowrap}
 .gc .lbl,.omp .lbl{font-size:50px}.rxline .lbl{font-size:62px}.gc .bd,.omp .bd,.rxline .bd{stroke-width:6}
-.rxline svg{width:84px;height:84px;flex:none}
+.rxline svg{height:118px;width:auto;flex:none}.rxline.sm svg{height:100px;width:auto}.rxline .lbl{font-size:40px}.rxline.sm{font-size:17px;margin:6px 0}.qrx{margin:0 0 12px;font-size:17px}.qrx svg{height:100px;width:auto}.qm{font-size:34px;font-weight:800;color:var(--heat);padding:0 18px}
+.rxline .bd{stroke-width:6}
 .arw{white-space:nowrap;display:inline-flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);font-weight:600;line-height:1.2}
 .arw i{font-style:normal;font-size:24px;color:var(--heat);line-height:1}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0 0}
@@ -168,10 +169,10 @@ footer{font-size:14px;color:var(--mute)}
 .exq .q{font-size:17px;margin:0 0 10px}
 .exq .fb{min-height:0;margin:10px 0 0}
 .qimg svg{display:block;width:220px;max-width:100%;height:auto;margin:0 0 12px}.qimg .lbl,.oimg .lbl{font-size:44px}.qimg .bd,.oimg .bd{stroke-width:5}.qimg .loc{font-size:21px;fill:var(--heat)}
-.oimg{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.oimg .opt{display:flex;justify-content:center;padding:8px}.oimg .opt svg{width:120px;height:auto}
+.oimg{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.oimg .opt{display:flex;justify-content:center;padding:8px}.oimg .opt svg{height:110px;width:auto;max-width:100%}.oimg .lbl{font-size:40px}
 .btn:disabled{opacity:.4;cursor:default}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.rxline svg{width:80px!important;height:80px!important}.omp{grid-template-columns:minmax(0,1fr)}.omp div{display:grid;grid-template-columns:90px 1fr;align-items:center;text-align:left;gap:10px}.rxline{font-size:17px}.rxline svg{width:70px;height:70px}}
+@media(max-width:600px){.rxline svg{height:92px!important;width:auto!important}.rxline.sm svg,.qrx svg{height:80px!important;width:auto!important}.omp{grid-template-columns:minmax(0,1fr)}.omp div{display:grid;grid-template-columns:90px 1fr;align-items:center;text-align:left;gap:10px}.rxline{font-size:17px}.rxline svg{width:70px;height:70px}}
 
 @media(max-width:900px){.simgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"sim" "side" "graph"}.calc{grid-template-columns:minmax(0,1fr)}.law{order:5}}
 @media(max-width:600px){.fig{min-height:380px}.reads{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.cols h3{margin-top:6px}
@@ -286,8 +287,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="rxpanel" id="rbp"></div>
 <h3 style="margin-top:28px">Disustituidos: ¿dónde entra el segundo grupo?</h3>
 <div class="two eq2">
- <div class="ord o1"><h4>1er orden → orto y para</h4><p>Grupos con enlaces sencillos: –CH<sub>3</sub> (tolueno), –CH(CH<sub>3</sub>)<sub>2</sub> (cumeno), –OH (fenol), –NH<sub>2</sub> (anilina), halógenos.</p><p class="eqs">Tolueno + Cl<sub>2</sub> (AlCl<sub>3</sub>) → o‑clorotolueno + p‑clorotolueno + HCl</p></div>
- <div class="ord o2"><h4>2º orden → meta</h4><p>Grupos con enlaces dobles o triples: –COOH (ácido benzoico), –SO<sub>3</sub>H, –CHO (benzaldehído), –NO<sub>2</sub> (nitrobenceno).</p><p class="eqs">Nitrobenceno + Br<sub>2</sub> (FeBr<sub>3</sub>) → m‑bromonitrobenceno + HBr</p></div>
+ <div class="ord o1"><h4>1er orden → orto y para</h4><p>Grupos con enlaces sencillos: –CH<sub>3</sub> (tolueno), –CH(CH<sub>3</sub>)<sub>2</sub> (cumeno), –OH (fenol), –NH<sub>2</sub> (anilina), halógenos.</p><div class="rxline sm" id="ex1"></div><p class="eqs">Tolueno + Cl<sub>2</sub> → o‑clorotolueno + p‑clorotolueno + HCl</p></div>
+ <div class="ord o2"><h4>2º orden → meta</h4><p>Grupos con enlaces dobles o triples: –COOH (ácido benzoico), –SO<sub>3</sub>H, –CHO (benzaldehído), –NO<sub>2</sub> (nitrobenceno).</p><div class="rxline sm" id="ex2"></div><p class="eqs">Nitrobenceno + Br<sub>2</sub> → m‑bromonitrobenceno + HBr</p></div>
 </div>
 <p class="note">En el anillo de arriba pon un solo sustituyente: se marcan en naranja las posiciones donde entraría el siguiente.</p>
 </div></section>
@@ -596,6 +597,7 @@ function ringSVG(L,o={}){
  if(o.loc)for(const i in o.loc){const [x,y]=pt(+i,55);s+=`<text class="loc" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${o.loc[i]}</text>`}
  if(o.hit)for(let i=0;i<6;i++){const [x,y]=pt(i,RRAD);s+=`<circle class="hit" data-p="${i}" cx="${x}" cy="${y}" r="24" tabindex="0" role="button" aria-label="Carbono ${i+1}"/>`}
  return s}
+const fitRing=L=>{let x0=72,x1=228,y0=72,y1=228;L.forEach(({p,s})=>{const [tx,ty]=pt(p,124),w=s.replace(/\d/g,'').length*25+s.replace(/\D/g,'').length*12+10;x0=Math.min(x0,tx-w/2);x1=Math.max(x1,tx+w/2);y0=Math.min(y0,ty-24);y1=Math.max(y1,ty+24)});return `<svg viewBox="${x0-6} ${y0-6} ${x1-x0+12} ${y1-y0+12}" aria-hidden="true">${ringSVG(L)}</svg>`};
 const miniRing=(L,vb='-30 -40 360 360')=>`<svg viewBox="${vb}" aria-hidden="true">${ringSVG(L)}</svg>`;
 
 const SB={Cl:{p:'cloro',o:1},Br:{p:'bromo',o:1},I:{p:'yodo',o:1},NO2:{p:'nitro',o:2},OH:{p:'hidroxi',par:'fenol',r:4,o:1},CH3:{p:'metil',par:'tolueno',r:6,o:1},NH2:{p:'amino',par:'anilina',r:5,o:1},COOH:{p:'carboxi',par:'ácido benzoico',r:1,o:2},CHO:{p:'formil',par:'benzaldehído',r:3,o:2},SO3H:{p:'sulfo',par:'ácido bencensulfónico',r:2,o:2},C2H5:{p:'etil',o:1}};
@@ -636,14 +638,18 @@ $('#omp').innerHTML=[['orto','o-','Carbonos vecinos · posiciones 1 y 2',1],['me
 drawRing();
 
 /* ---------- reacciones del benceno ---------- */
+const B0=(...a)=>a.map(([p,s])=>({p,s}));
 const RB=[{k:'hal',n:'Halogenación',r:'Cl2',cat:'FeCl3 o AlCl3',e:'Cl<sup>+</sup>',y:'Cl',sp:'HCl',p:'clorobenceno',t:'El catalizador (ácido de Lewis) polariza al Cl₂ y genera Cl⁺.'},
 {k:'alq',n:'Alquilación (Friedel-Crafts)',r:'CH3-Cl',cat:'AlCl3 o FeCl3',e:'CH<sub>3</sub><sup>+</sup>',y:'CH3',sp:'HCl',p:'tolueno (metilbenceno)',t:'Con un halogenuro de alquilo R–X se une un grupo alquilo R al anillo.'},
 {k:'nit',n:'Nitración',r:'HNO3',cat:'H2SO4',e:'NO<sub>2</sub><sup>+</sup> (ion nitronio)',y:'NO2',sp:'H2O',p:'nitrobenceno',t:'La mezcla sulfonítrica (HNO₃ + H₂SO₄) forma el ion nitronio NO₂⁺ y OH⁻.'},
 {k:'sul',n:'Sulfonación',r:'H2SO4',cat:'SO3 (ácido fumante)',e:'SO<sub>3</sub>H<sup>+</sup>',y:'SO3H',sp:'H2O',p:'ácido bencensulfónico',t:'Se usa H₂SO₄ fumante: el mismo ácido con exceso de SO₃.'}];
 let rbk='hal';
 function drawRB(){chipRow($('#rbx'),RB.map(r=>[r.k,r.n]),rbk);const r=RB.find(x=>x.k===rbk);
- $('#rbp').innerHTML=`<div class="rxline">${miniRing([],'-10 -10 320 320')}<span>+ ${fx(r.r)}</span>${arrow(fx(r.cat))}${miniRing([{p:1,s:r.y}],'-30 -30 360 360')}<span>+ ${fx(r.sp)}</span></div><div class="facts"><div><b>Electrófilo</b>${r.e}</div><div><b>Catalizador</b>${fx(r.cat)}</div><div><b>Producto</b>${r.p}</div><div><b>Subproducto</b>${fx(r.sp)}</div></div><p class="ni">${r.t}</p>`}
+ $('#rbp').innerHTML=`<div class="rxline">${fitRing([])}<span>+ ${fx(r.r)}</span>${arrow(fx(r.cat))}${fitRing([{p:0,s:r.y}])}<span>+ ${fx(r.sp)}</span></div><div class="facts"><div><b>Electrófilo</b>${r.e}</div><div><b>Catalizador</b>${fx(r.cat)}</div><div><b>Producto</b>${r.p}</div><div><b>Subproducto</b>${fx(r.sp)}</div></div><p class="ni">${r.t}</p>`}
 onChip($('#rbx'),k=>{rbk=k;drawRB()});drawRB();
+const V='-30 -30 360 360';
+$('#ex1').innerHTML=`${fitRing(B0([0,'CH3']))}<span>+ ${fx('Cl2')}</span>${arrow(fx('AlCl3'))}${fitRing(B0([0,'CH3'],[1,'Cl']))}<span>+</span>${fitRing(B0([0,'CH3'],[3,'Cl']))}<span>+ HCl</span>`;
+$('#ex2').innerHTML=`${fitRing(B0([0,'NO2']))}<span>+ ${fx('Br2')}</span>${arrow(fx('FeBr3'))}${fitRing(B0([0,'NO2'],[2,'Br']))}<span>+ HBr</span>`;
 
 /* ---------- alcanos ---------- */
 const ALKN=['metano','etano','propano','butano','pentano','hexano','heptano','octano','nonano','decano'];
@@ -839,6 +845,25 @@ EXS.push(
  ['bz3','¿Por qué el benceno hace sustitución y no adición con Br2?',['Porque no tiene enlaces π','Porque la resonancia lo estabiliza y la sustitución conserva el anillo aromático','Porque el Br2 no es electrófilo','Porque es un alcano'],1,'Una adición rompería la aromaticidad; sustituir un H la conserva.'],
  ['bz3','Nitrobenceno + CH3Cl (AlCl3), Friedel-Crafts…',['Da m-nitrotolueno','Casi no reacciona: el –NO2 desactiva mucho el anillo','Da p-nitrotolueno','Da o-nitrotolueno'],1,'Los anillos con grupos fuertes de 2º orden como –NO2 no hacen Friedel-Crafts. Por eso el orden de los pasos importa.']
 );
+const EXP={
+ '¿Qué catalizador se usa en la halogenación del benceno?':{rx:{r:'Cl2',c:'?',p:B([1,'Cl'])}},
+ 'En la nitración, la mezcla sulfonítrica forma el electrófilo…':{rx:{r:'HNO3',c:'H2SO4',p:B([1,'NO2'])}},
+ '¿Qué se obtiene en la sulfonación del benceno?':{rx:{r:'H2SO4',c:'SO3'},oi:1,o:[B([0,'NO2']),B([0,'SO3H']),B([0,'OH']),B([0,'CH3'])]},
+ 'Benceno + CH3-Cl con AlCl3 produce…':{rx:{r:'CH3-Cl',c:'AlCl3'},oi:1,o:[B([0,'Cl']),B([0,'CH3']),B([0,'OH']),B([0,'CH=CH2'])]},
+ 'El tolueno se clora (Cl2, AlCl3). ¿Qué productos salen?':{rx:{f:B([0,'CH3']),r:'Cl2',c:'AlCl3'}},
+ 'Benceno → (1) HNO3/H2SO4 → (2) Br2/FeBr3. ¿Producto principal?':{rx:{s:[['HNO3','H2SO4'],['Br2','FeBr3']]},oi:1,o:[B([0,'NO2'],[1,'Br']),B([0,'NO2'],[2,'Br']),B([0,'NO2'],[3,'Br']),B([0,'Br'])]},
+ 'Benceno → (1) Br2/FeBr3 → (2) HNO3/H2SO4. ¿Productos?':{rx:{s:[['Br2','FeBr3'],['HNO3','H2SO4']]}},
+ 'Quieres m-bromonitrobenceno partiendo de benceno. ¿En qué orden?':{rx:{s:[['?',''],['?','']],p:B([0,'NO2'],[2,'Br'])}},
+ 'Quieres p-nitrotolueno partiendo de benceno. ¿Qué haces?':{rx:{s:[['?',''],['?','']],p:B([0,'CH3'],[3,'NO2'])}},
+ 'Tolueno + HNO3/H2SO4 da…':{rx:{f:B([0,'CH3']),r:'HNO3',c:'H2SO4'}},
+ 'Ácido benzoico + HNO3/H2SO4 da…':{rx:{f:B([0,'COOH']),r:'HNO3',c:'H2SO4'},oi:1,o:[B([0,'COOH'],[1,'NO2']),B([0,'COOH'],[2,'NO2']),B([0,'COOH'],[3,'NO2']),B([0,'NO2'])]},
+ 'Benzaldehído + Cl2 (FeCl3) da principalmente…':{rx:{f:B([0,'CHO']),r:'Cl2',c:'FeCl3'},oi:1,o:[B([0,'CHO'],[1,'Cl']),B([0,'CHO'],[2,'Cl']),B([0,'CHO'],[3,'Cl']),B([0,'Cl'])]},
+ 'Fenol + Br2 (FeBr3) da principalmente…':{rx:{f:B([0,'OH']),r:'Br2',c:'FeBr3'}},
+ 'Tolueno + Cl2 (AlCl3). ¿Cuál de estos NO es producto principal?':{rx:{f:B([0,'CH3']),r:'Cl2',c:'AlCl3'}},
+ 'Benceno + CH3-CH2-Cl (AlCl3). ¿Electrófilo y producto?':{rx:{r:'CH3-CH2-Cl',c:'AlCl3'}},
+ 'Nitrobenceno + CH3Cl (AlCl3), Friedel-Crafts…':{rx:{f:B([0,'NO2']),r:'CH3Cl',c:'AlCl3'}}};
+EXS.forEach(e=>{const x=EXP[e[1]];if(x){if(x.o){e[2]=x.o;delete x.o}e[5]=Object.assign(e[5]||{},x)}});
+const rxHTML=r=>`<div class="rxline qrx">${fitRing(r.f||[])}${r.s?r.s.map(([a,c],k)=>arrow(`${k+1}) ${fx(a)}`,fx(c))).join(''):`<span>+ ${fx(r.r)}</span>${arrow(fx(r.c||''))}`}${r.p?fitRing(r.p):'<span class="qm">?</span>'}</div>`;
 let exT='bz1';const ANS={};
 function drawEx(){
  const cnt=k=>k==='todos'?EXS.length:EXS.filter(e=>e[0]===k).length;
@@ -847,7 +872,7 @@ function drawEx(){
  const done=idx.filter(i=>ANS[i]!=null),ok=done.filter(i=>ANS[i]===EXS[i][3]).length;
  $('#exs').textContent=`${ok} correctas de ${done.length} contestadas · ${idx.length} ejercicios`;
  const tl=Object.fromEntries(TOP);
- $('#exl').innerHTML=idx.map((i,n)=>{const [t,q,o,a,w,X={}]=EXS[i],r=ANS[i];return `<div class="exq"><p class="tp">${tl[t]}</p><p class="q">${n+1}. ${fx(q)}</p>${X.img?`<div class="qimg"><svg viewBox="-15 -12 330 324" role="img" aria-label="Estructura">${ringSVG(X.img,{loc:X.loc||null})}</svg></div>`:''}<div class="opts${X.oi?' oimg':''}">${o.map((x,j)=>`<button class="opt${r!=null&&j===a?' right':''}${r===j&&j!==a?' wrong':''}" data-i="${i}" data-j="${j}"${r!=null?' disabled':''}${X.oi?` aria-label="Opción ${'ABCD'[j]}"`:''}>${X.oi?miniRing(x,'-30 -30 360 360'):fx(x)}</button>`).join('')}</div>${r!=null?`<p class="fb"><b>${r===a?'Correcto.':'No exactamente.'}</b> ${fx(w)}</p>`:''}</div>`}).join('')}
+ $('#exl').innerHTML=idx.map((i,n)=>{const [t,q,o,a,w,X={}]=EXS[i],r=ANS[i];return `<div class="exq"><p class="tp">${tl[t]}</p><p class="q">${n+1}. ${fx(q)}</p>${X.img?`<div class="qimg"><svg viewBox="-15 -12 330 324" role="img" aria-label="Estructura">${ringSVG(X.img,{loc:X.loc||null})}</svg></div>`:''}${X.rx?rxHTML(X.rx):''}<div class="opts${X.oi?' oimg':''}">${o.map((x,j)=>`<button class="opt${r!=null&&j===a?' right':''}${r===j&&j!==a?' wrong':''}" data-i="${i}" data-j="${j}"${r!=null?' disabled':''}${X.oi?` aria-label="Opción ${'ABCD'[j]}"`:''}>${X.oi?fitRing(x):fx(x)}</button>`).join('')}</div>${r!=null?`<p class="fb"><b>${r===a?'Correcto.':'No exactamente.'}</b> ${fx(w)}</p>`:''}</div>`}).join('')}
 onChip($('#exf'),k=>{exT=k;drawEx()});
 $('#exl').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;ANS[+b.dataset.i]=+b.dataset.j;const y=window.scrollY;drawEx();window.scrollTo(0,y)});
 $('#exr').addEventListener('click',()=>{EXS.forEach((e,i)=>{if(exT==='todos'||e[0]===exT)delete ANS[i]});drawEx()});
